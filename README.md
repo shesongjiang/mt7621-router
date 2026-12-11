@@ -1,5 +1,16 @@
 # 基于 MT7621 无线路由器
 
+> **作者声明**
+>
+> 本仓库是该开源硬件项目的 GitHub 文档仓库,完整 EDA 工程文件托管在[嘉立创开源硬件平台](https://oshwhub.com/ssj1322320585/ji-yu-MT7621you-xian-wang-guan)。
+> 项目本着分享精神开源,仅供学习交流与硬件参考;若你参考本设计、修改或进行二次开发,请在你的项目说明中附上以下原始链接,尊重原作者劳动成果:
+>
+> - 原始 GitHub 仓库:<https://github.com/shesongjiang/mt7621-router>
+> - 立创开源项目:<https://oshwhub.com/ssj1322320585/ji-yu-MT7621you-xian-wang-guan>
+>
+> 本项目采用 GPL 3.0 协议开源,二次开发必须遵循对应开源协议,保持开源和免费。
+> 如有疑问、交流或合作意向,请联系作者邮箱:1322320585@qq.com
+
 > **立创开源平台项目地址(含完整 EDA 工程、附件资料):**
 > <https://oshwhub.com/ssj1322320585/ji-yu-MT7621you-xian-wang-guan>
 
@@ -29,7 +40,7 @@
 
 ## 设计原理
 
-![](https://image.lceda.cn/pullimage/xCVdgud7XVeIlHVdcLwNJEjaeKoJGXqwo31vQnr8.png)
+![](images/xCVdgud7XVeIlHVdcLwNJEjaeKoJGXqwo31vQnr8.png)
 
 ## 硬件说明
 
@@ -39,33 +50,33 @@
 
 1. **接口部分**:DC 口直接输入 9V-12V 都可以;Type-C 输入 5V,随便一个 5V 充电器即可,没有加协议 IC,减少一路 DC-DC 损耗
 
-   ![](https://image.lceda.cn/pullimage/LUeevkBQQLkjrFdL7riS6Gst5Fw0L05HWzfSiYIG.png)
+   ![](images/LUeevkBQQLkjrFdL7riS6Gst5Fw0L05HWzfSiYIG.png)
 
 2. **DC-DC 电路**:使用 TPS563201DDCR 实现 BUCK 电路,转 5V 和 3.3V。注意 3.3V 电感按手册选 2.2uH,5V 需 3.3uH
 
-   ![](https://image.lceda.cn/pullimage/JYz6J2N8lXVnWMXp0HETy6Pw02bsdcywbvvwynse.png)
-   ![](https://image.lceda.cn/pullimage/nQjawpTpQzp6bDLuCaWK4ur0wR5shk7vAr1RBVHB.png)
+   ![](images/JYz6J2N8lXVnWMXp0HETy6Pw02bsdcywbvvwynse.png)
+   ![](images/nQjawpTpQzp6bDLuCaWK4ur0wR5shk7vAr1RBVHB.png)
 
 3. **复位电路**:轻触开关直接接入模块 RST 引脚
 
-   ![](https://image.lceda.cn/pullimage/2prvhRQpqkse4kAZkdXLWlhXHAHBf6WD59gbvEsX.png)
+   ![](images/2prvhRQpqkse4kAZkdXLWlhXHAHBf6WD59gbvEsX.png)
 
 4. **网口电路**:变压器一体的 RJ45 网口,双 LED 并联
 
-   ![](https://image.lceda.cn/pullimage/5aPFupQgOiiPr26t3Tt3YZ4mytVYhTfu33qVqo6U.png)
+   ![](images/5aPFupQgOiiPr26t3Tt3YZ4mytVYhTfu33qVqo6U.png)
 
 5. **Mini-PCIE 电路**:标准 Mini-PCIE 接口,接入一组 PCIe、USB 口;LED 为无线网卡指示灯,无线网卡正常启动时点亮
 
-   ![](https://image.lceda.cn/pullimage/t0O9kYGm2kd1ZVnGXqW0v4ySjMil3xmMl3y8Cf04.png)
+   ![](images/t0O9kYGm2kd1ZVnGXqW0v4ySjMil3xmMl3y8Cf04.png)
 
 6. **SFP 接口电路**:使用 RTL8211FSI-VS-CG 实现 SFP 接入网口,速率最高支持 1000M;SFP 的 I2C 接口目前未使用,目的是为以后软件直接实现 PON 功能
 
-   ![](https://image.lceda.cn/pullimage/3lbaWwrVoo4tI1IEIV3rG6Hb2EPSUg7WQ8GRYmaQ.png)
-   ![](https://image.lceda.cn/pullimage/BJ9QJRheZLcoQaabpZK9L9PXStiASHj421OCNzd4.png)
+   ![](images/3lbaWwrVoo4tI1IEIV3rG6Hb2EPSUg7WQ8GRYmaQ.png)
+   ![](images/BJ9QJRheZLcoQaabpZK9L9PXStiASHj421OCNzd4.png)
 
 7. **USB 电路**:标准 USB 3.0 接口,增加磁珠减少干扰
 
-   ![](https://image.lceda.cn/pullimage/JnUP5RgE4294FmBSqosdKHlTD6lqyn7gguW0t6gy.png)
+   ![](images/JnUP5RgE4294FmBSqosdKHlTD6lqyn7gguW0t6gy.png)
 
 ## 软件说明
 
@@ -133,7 +144,7 @@ make V=s -j$(nproc)
 
 menuconfig 配置参考:
 
-![](https://image.lceda.cn/pullimage/pQSSm3BIlcAFdLfnXa5J1Vz4Q4kSQr2IOX1vgGde.png)
+![](images/pQSSm3BIlcAFdLfnXa5J1Vz4Q4kSQr2IOX1vgGde.png)
 
 > 注意:使用 lede 编译需要在 `target/linux/ramips/image/mt7621.mk` 中找到 AP-MT7621 型号,添加 `$(Device/uimage-lzma-loader)`;使用无线需加上 MT7612E 驱动编译。编译无线驱动时需要添加 WPAD 软件,否则系统可识别网卡但不广播 SSID。
 
@@ -141,7 +152,7 @@ menuconfig 配置参考:
 
 - 演示视频:<https://b23.tv/xzkIfzs>
 
-![](https://image.lceda.cn/pullimage/p0KKQFFUkftOCQ9Znu01bPKkwYjlApgFIqx12qBX.png)
+![](images/p0KKQFFUkftOCQ9Znu01bPKkwYjlApgFIqx12qBX.png)
 
 ## 工程文件
 
